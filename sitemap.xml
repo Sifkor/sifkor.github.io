@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://sifkor.eu/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://sifkor.eu/notes/mcp-server-guardrails.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://sifkor.eu/notes/on-premise-document-ai-gdpr.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://sifkor.eu/notes/local-pii-sanitization-before-llm.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://sifkor.eu/notes/shadow-ai-egress-controls-nis2.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+</urlset>

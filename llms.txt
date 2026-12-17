@@ -1,0 +1,42 @@
+# Sifkor
+
+> Turnkey on-premise AI infrastructure, local LLM/VLM document pipelines, PII sanitization, and egress controls for European businesses. White-label engineering for EU IT integrators, MSPs, ERP/CRM integrators, and GDPR/NIS2 consultancies. Zero telemetry.
+
+## Target Clients & Use Cases
+- Channel partners: System integrators, MSPs, ERP/CRM integrators (Odoo, Zoho, Bitrix24), and GDPR/NIS2 consultancies.
+- End-client verticals: Legal & accounting firms (gestorias), private healthcare clinics (GDPR Art. 9), real estate & construction, logistics & wholesale.
+
+## Services & Deliverables
+- Private Document AI (On-Premise LLM/VLM + RAG): Internal staff web UI for PDFs, scans, and knowledge bases on client hardware or dedicated EU server. Deployment: 5-10 days.
+- PII & File Sanitization Gateway: Local stripping of personal identifiers, IBANs, tax IDs, and hidden file metadata before model processing. Deployment: 3-5 days.
+- Shadow AI & Egress Controls: Network-level inspection and blocking of unauthorized corporate data leaks to public AI tools + append-only audit logs for NIS2 / EU AI Act. Deployment: 3-7 days.
+- Agent & MCP Guardrails: Sandboxed execution, tool allowlists, JSON schema validation, and action logs for internal AI agents and MCP servers. Deployment: 5-10 days.
+
+## Indicative B2B Pricing (EUR, ex. VAT)
+- Pilot & Architecture PoC: from EUR 1,500 (3-5 days) — audit, hardware sizing, working isolated prototype on 1 workflow.
+- Turnkey Production Deployment: from EUR 3,900 (1-2 weeks) — hardened Docker/Linux stack, web UI, RAG/VLM, PII sanitization, RBAC, audit logs, handover docs.
+- Custom Perimeter & Enterprise: from EUR 7,500 (2-4 weeks) — air-gapped deployment, AD/SSO, Shadow AI gateway, MCP guardrails, custom pipelines.
+- Optional Maintenance & Offline Updates SLA: from EUR 450/month — model updates, security patches, L2/L3 support.
+
+## Partner Program
+- Model A (White-Label Engineering): Partner sells under own brand with recommended 25-40% margin on top of fixed engineering rate. Back-office delivery under NDA and Non-Circumvention.
+- Model B (Referral / Co-Delivery): Partner introduces client and handles local hardware/network; earns 15-20% deployment commission + 10% recurring on monthly SLA.
+
+## Technical Notes
+- Securing MCP Servers & Internal Agents: https://sifkor.eu/notes/mcp-server-guardrails.html — Tool allowlists, strict JSON Schema validation, container sandboxing, and append-only audit logs for NIS2 / EU AI Act.
+- On-Premise Document AI & GDPR Art. 9: https://sifkor.eu/notes/on-premise-document-ai-gdpr.html — Hardware sizing, layout-aware OCR/VLM + hybrid RAG, and department ACLs for regulated EU offices.
+- Local PII & File Metadata Sanitization: https://sifkor.eu/notes/local-pii-sanitization-before-llm.html — Stripping IBANs, EU tax IDs, unstructured PII, and hidden PDF/DOCX metadata locally before LLM inference.
+- Shadow AI & Egress Controls (NIS2 / EU AI Act): https://sifkor.eu/notes/shadow-ai-egress-controls-nis2.html — Local DNS RPZ, explicit forward-proxy SNI filtering, DoH blocking, and tamper-evident egress logs without cloud DLP proxies.
+
+## Technical Constraints
+- Runtime: Hardened Docker containers or standalone Linux binaries. Air-gap capable.
+- Telemetry: None. No external AI APIs, cloud proxies, or phone-home license checks.
+- Documentation: Reference architectures and technical specifications provided on request under NDA.
+
+## Contact
+- Website: https://sifkor.eu/
+- Partners: partners@sifkor.eu
+- Security: security@sifkor.eu
+- General: info@sifkor.eu
+- Security policy: https://sifkor.eu/.well-known/security.txt
+- GitHub: https://github.com/Sifkor

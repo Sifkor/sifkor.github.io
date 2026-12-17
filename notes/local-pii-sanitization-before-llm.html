@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local PII &amp; File Metadata Sanitization Before LLM Inference | Sifkor</title>
+  <meta name="description" content="Practical architecture for stripping personal identifiers, IBANs, EU tax IDs, and hidden PDF/DOCX metadata locally before prompts or documents reach an LLM or RAG index.">
+  <link rel="canonical" href="https://sifkor.eu/notes/local-pii-sanitization-before-llm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sifkor.eu/notes/local-pii-sanitization-before-llm.html">
+  <meta property="og:site_name" content="Sifkor">
+  <meta property="og:title" content="Local PII &amp; File Metadata Sanitization Before LLM Inference">
+  <meta property="og:description" content="How to enforce GDPR data minimization locally by scrubbing text PII, EU tax numbers, and hidden document metadata before AI processing.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://sifkor.eu/#org",
+        "name": "Sifkor",
+        "url": "https://sifkor.eu/",
+        "email": "partners@sifkor.eu"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://sifkor.eu/notes/local-pii-sanitization-before-llm.html#article",
+        "headline": "Local PII and File Metadata Sanitization Before LLM Inference",
+        "description": "Engineering guide to building an on-premise sanitization gateway that strips personal identifiers, financial numbers, and hidden file metadata from PDFs, DOCX, and prompts before AI inference or RAG indexing.",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "inLanguage": "en",
+        "url": "https://sifkor.eu/notes/local-pii-sanitization-before-llm.html",
+        "author": {
+          "@id": "https://sifkor.eu/#org"
+        },
+        "publisher": {
+          "@id": "https://sifkor.eu/#org"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why sanitize PII if the LLM already runs on-premise?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Even with a local model, indexing raw unredacted files into a shared vector database spreads personal identifiers across every search result and log file. Local sanitization enforces GDPR Article 5 data minimization and limits blast radius if an internal account is compromised."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are regex rules alone enough to remove PII from European documents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Deterministic rules with checksum validation work reliably for structured identifiers such as IBANs, VAT numbers, and national tax IDs, but they miss unstructured person names, street addresses, and medical notes. A production gateway combines deterministic validators with a local NER model and file-level metadata scrubbing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What hidden data leaks inside office files besides visible text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Office documents routinely contain PDF author and revision history, DOCX tracked changes and comments, hidden Excel worksheets, embedded EXIF GPS coordinates in scans, and unflattened black boxes drawn over text that remain selectable underneath."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can redacted placeholders be restored after the LLM generates a response?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. When staff need the final draft with real names or invoice numbers restored, the gateway can replace entities with scoped session tokens such as [PERSON_1] or [IBAN_1], keep the mapping in an ephemeral encrypted in-memory vault inside the client VLAN, and re-hydrate the output before returning it to the user."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #111214;
+      --surface: #16181c;
+      --border: #26292f;
+      --border-strong: #383d47;
+      --text: #e2e5ea;
+      --muted: #9aa2b1;
+      --dim: #737b8a;
+      --ok: #6da37b;
+      --block: #c76b63;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: #ffffff;
+      text-decoration-color: var(--text);
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 58px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .wordmark {
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    article {
+      padding: 56px 0 64px;
+    }
+
+    .meta-row {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+      margin-bottom: 14px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: clamp(25px, 3.6vw, 34px);
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+    }
+
+    h2 {
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 600;
+      margin: 44px 0 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 24px 0 8px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .lead {
+      font-size: 16px;
+      color: #c5cbd6;
+      margin-bottom: 28px;
+    }
+
+    ul, ol {
+      color: var(--muted);
+      padding-left: 20px;
+      margin: 0 0 18px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 2px;
+      color: var(--text);
+    }
+
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      overflow-x: auto;
+      border-radius: 2px;
+      margin: 18px 0 22px;
+    }
+
+    pre code {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #d4d9e2;
+    }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px;
+      margin: 24px 0;
+      overflow-x: auto;
+    }
+
+    .diagram-box svg {
+      display: block;
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--border);
+      margin: 20px 0 24px;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 14px 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+    }
+
+    tbody th {
+      width: 28%;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .cta-box {
+      margin-top: 44px;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+    }
+
+    .cta-box h3 {
+      margin-top: 0;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 2px;
+      text-decoration: none;
+      background: var(--text);
+      color: var(--bg);
+      border: 1px solid var(--text);
+      margin-top: 8px;
+    }
+
+    .btn:hover {
+      background: #ffffff;
+      color: var(--bg);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      article { padding: 36px 0 48px; }
+      tbody th, tbody td { display: block; width: 100%; padding: 5px 0; border-bottom: 0; }
+      tbody th { padding-top: 12px; }
+      tbody td:last-child { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+      thead { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="https://sifkor.eu/" class="wordmark">Sifkor</a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="https://sifkor.eu/#services">Services</a>
+        <a href="https://sifkor.eu/#architecture">Architecture</a>
+        <a href="https://sifkor.eu/#pricing">Pricing</a>
+        <a href="https://sifkor.eu/#partners">Partners</a>
+        <a href="https://sifkor.eu/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <div class="meta-row">
+        <span>TECHNICAL NOTE 03</span>
+        <span>UPDATED 2026-12-15</span>
+        <span>PII &amp; DATA MINIMIZATION</span>
+      </div>
+
+      <h1>Local PII and File Metadata Sanitization Before LLM Inference</h1>
+
+      <p class="lead">
+        Dumping raw client PDFs, spreadsheets, and emails directly into an AI pipeline creates a compliance liability even when the model runs inside the company network. Under GDPR Article 5, personal identifiers that are not needed for the task should be stripped before text is indexed or sent to inference.
+      </p>
+
+      <h2>What actually leaks inside office files</h2>
+      <p>
+        Most teams think of PII sanitization as running a quick regex for emails and phone numbers. In European accounting, legal, and medical workflows, sensitive data hides in two places that naive filters miss:
+      </p>
+      <ul>
+        <li>Country-specific structured identifiers with varying formats: IBANs, EU VAT numbers, Spanish DNI/NIE, German Steuer-ID, Polish PESEL, French NIR, and national health insurance numbers.</li>
+        <li>Non-visible file artifacts: PDF author fields and incremental save history, DOCX tracked changes and review comments, hidden Excel tabs, EXIF GPS tags in mobile scans, and fake black-box redactions drawn over selectable PDF text.</li>
+      </ul>
+
+      <h2>Three-stage local sanitization gateway</h2>
+      <p>
+        A reliable gateway runs as a stateless local service between document ingestion (or the staff prompt UI) and the downstream model or vector database. Nothing leaves the host, and no third-party DLP cloud API is called.
+      </p>
+
+      <div class="diagram-box" role="img" aria-label="Diagram of a three-stage local PII sanitization gateway: Raw files and prompts pass through Stage 1 File and Metadata Scrubber, Stage 2 Deterministic Regex and Checksum Validators, and Stage 3 Local NER Model, outputting clean tokenized text to the LLM or RAG index while optionally keeping reversible tokens in an ephemeral local vault.">
+        <svg viewBox="0 0 760 225" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#6da37b"/>
+            </marker>
+            <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#737b8a"/>
+            </marker>
+          </defs>
+
+          <rect x="10" y="14" width="740" height="196" rx="2" fill="#131715" stroke="#6da37b" stroke-width="1.25" stroke-dasharray="5 3"/>
+          <text x="26" y="36" fill="#6da37b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">LOCAL SANITIZATION GATEWAY (OFFLINE CONTAINER)</text>
+
+          <!-- Stage 1 -->
+          <rect x="26" y="54" width="160" height="84" rx="2" fill="#16181c" stroke="#2f343e"/>
+          <text x="38" y="78" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">1. File Scrubber</text>
+          <text x="38" y="99" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Strip EXIF, XMP,</text>
+          <text x="38" y="116" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">comments, revisions</text>
+
+          <line x1="186" y1="96" x2="214" y2="96" stroke="#6da37b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <!-- Stage 2 -->
+          <rect x="220" y="54" width="164" height="84" rx="2" fill="#16181c" stroke="#2f343e"/>
+          <text x="232" y="78" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">2. Checksum Rules</text>
+          <text x="232" y="99" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">IBAN, VAT, DNI/NIE,</text>
+          <text x="232" y="116" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">cards, emails, phones</text>
+
+          <line x1="384" y1="96" x2="412" y2="96" stroke="#6da37b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <!-- Stage 3 -->
+          <rect x="418" y="54" width="154" height="84" rx="2" fill="#16181c" stroke="#2f343e"/>
+          <text x="430" y="78" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">3. Local NER</text>
+          <text x="430" y="99" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Names, addresses,</text>
+          <text x="430" y="116" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">clinics, free text</text>
+
+          <line x1="572" y1="96" x2="600" y2="96" stroke="#6da37b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <!-- Output -->
+          <rect x="606" y="54" width="128" height="84" rx="2" fill="#1b1e24" stroke="#383d47"/>
+          <text x="618" y="78" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Clean Payload</text>
+          <text x="618" y="99" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">To Local LLM</text>
+          <text x="618" y="116" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">or RAG index</text>
+
+          <!-- Optional Vault -->
+          <line x1="495" y1="138" x2="495" y2="158" stroke="#737b8a" stroke-width="1.25" marker-end="url(#arr-dim)"/>
+          <rect x="268" y="162" width="466" height="34" rx="2" fill="#16181c" stroke="#2f343e"/>
+          <text x="284" y="183" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Optional Ephemeral Token Vault (in-memory only, TTL per session)</text>
+        </svg>
+      </div>
+
+      <h2>What the gateway strips by default</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Detected Artifacts</th>
+            <th>Method</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Financial Data</th>
+            <td>IBAN, BIC/SWIFT, payment card numbers (Luhn-checked), account numbers</td>
+            <td>Regex + checksum validation</td>
+          </tr>
+          <tr>
+            <th>EU National &amp; Tax IDs</th>
+            <td>VAT numbers, DNI/NIE, NIF/CIF, Steuer-ID, PESEL, passport numbers</td>
+            <td>Country-specific pattern + control digit</td>
+          </tr>
+          <tr>
+            <th>Unstructured PII</th>
+            <td>Full names, street addresses, dates of birth, medical/patient references</td>
+            <td>Local multilingual NER model (ONNX/CPU)</td>
+          </tr>
+          <tr>
+            <th>Hidden File Artifacts</th>
+            <td>EXIF/XMP metadata, PDF incremental updates, DOCX tracked changes, hidden sheets</td>
+            <td>Deterministic binary parser &amp; rebuild</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Permanent redaction vs. reversible tokenization</h2>
+      <p>
+        Choosing between hard redaction and reversible tokens depends on whether staff only need analysis or need a ready-to-send document back.
+      </p>
+      <pre><code>Input:
+"Transfer EUR 4,250.00 to Elena Navarro (DNI 12345678Z), IBAN ES9121000418450200051332."
+
+Sanitized payload sent to LLM / RAG:
+"Transfer EUR 4,250.00 to [PERSON_1] (DNI [NAT_ID_1]), IBAN [IBAN_1]."</code></pre>
+      <p>
+        For long-term RAG indexes and compliance archives, permanent redaction is safer because no lookup table exists to leak later. For interactive drafting workflows, scoped session tokenization keeps the mapping strictly in RAM for the duration of the request and discards it as soon as the response is returned.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+
+      <div class="faq-item">
+        <h3>Why sanitize PII if the LLM already runs on-premise?</h3>
+        <p>Even with a local model, indexing raw unredacted files into a shared vector database spreads personal identifiers across every search result and log file. Local sanitization enforces GDPR Article 5 data minimization and limits blast radius if an internal account is compromised.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Are regex rules alone enough to remove PII from European documents?</h3>
+        <p>No. Deterministic rules with checksum validation work reliably for structured identifiers such as IBANs, VAT numbers, and national tax IDs, but they miss unstructured person names, street addresses, and medical notes. A production gateway combines deterministic validators with a local NER model and file-level metadata scrubbing.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What hidden data leaks inside office files besides visible text?</h3>
+        <p>Office documents routinely contain PDF author and revision history, DOCX tracked changes and comments, hidden Excel worksheets, embedded EXIF GPS coordinates in scans, and unflattened black boxes drawn over text that remain selectable underneath.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can redacted placeholders be restored after the LLM generates a response?</h3>
+        <p>Yes. When staff need the final draft with real names or invoice numbers restored, the gateway can replace entities with scoped session tokens such as [PERSON_1] or [IBAN_1], keep the mapping in an ephemeral encrypted in-memory vault inside the client VLAN, and re-hydrate the output before returning it to the user.</p>
+      </div>
+
+      <div class="cta-box">
+        <h3>Adding a local PII gateway to a client environment?</h3>
+        <p>Sifkor deploys standalone Docker/Linux PII and file sanitization gateways white-label for EU system integrators, MSPs, and GDPR consultancies. Typical rollout takes 3–5 days with zero external API calls.</p>
+        <a class="btn" href="mailto:partners@sifkor.eu?subject=PII%20Sanitization%20Gateway%20Inquiry">Request Gateway Spec</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Sifkor &middot; 2026 &middot; Static HTML, Zero JS, Zero Cookies</span>
+      <span><a href="https://sifkor.eu/">sifkor.eu</a> &middot; <a href="/.well-known/security.txt">security.txt</a></span>
+    </div>
+  </footer>
+</body>
+</html>

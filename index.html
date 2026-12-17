@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sifkor | Turnkey On-Premise AI &amp; Data Controls for EU Integrators</title>
+  <meta name="description" content="Turnkey on-premise LLM/VLM document pipelines, local PII sanitization, Shadow AI egress controls, and MCP guardrails for European businesses. White-label engineering for IT integrators, MSPs, and GDPR/NIS2 consultancies.">
+  <link rel="canonical" href="https://sifkor.eu/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sifkor.eu/">
+  <meta property="og:site_name" content="Sifkor">
+  <meta property="og:title" content="Sifkor | Turnkey On-Premise AI &amp; Data Controls (EU)">
+  <meta property="og:description" content="Isolated local AI for documents, PII sanitization, and egress controls deployed strictly inside the client perimeter. Fixed B2B packages from €1,500. White-label and NDA ready.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://sifkor.eu/#org",
+        "name": "Sifkor",
+        "url": "https://sifkor.eu/",
+        "email": "partners@sifkor.eu",
+        "sameAs": [
+          "https://github.com/Sifkor"
+        ],
+        "areaServed": "EU",
+        "description": "European B2B engineering partner delivering turnkey on-premise AI document pipelines, local PII sanitization, Shadow AI egress controls, and MCP guardrails strictly inside the client perimeter."
+      },
+      {
+        "@type": "Service",
+        "@id": "https://sifkor.eu/#service",
+        "name": "Turnkey On-Premise AI Infrastructure and Data Security Engineering",
+        "provider": {
+          "@id": "https://sifkor.eu/#org"
+        },
+        "areaServed": "EU",
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "EU system integrators, MSPs, ERP/CRM integrators, and GDPR/NIS2 consultancies"
+        },
+        "serviceType": [
+          "Private Document AI (On-Premise LLM/VLM + RAG)",
+          "PII and File Sanitization Gateway",
+          "Shadow AI and Egress Controls",
+          "Agent and MCP Guardrails",
+          "White-Label AI Infrastructure Engineering"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Indicative B2B Deployment Packages",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "name": "Pilot & Architecture PoC",
+              "description": "Infrastructure audit, hardware sizing, and isolated working prototype for one document or AI workflow in 3 to 5 days.",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 1500,
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "name": "Turnkey Production Deployment",
+              "description": "Hardened Docker/Linux production system with staff web UI, local RAG/VLM, PII sanitization, access roles, audit logs, and handover documentation in 1 to 2 weeks.",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 3900,
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "name": "Custom Perimeter & Enterprise",
+              "description": "Air-gapped deployments, AD/SSO integration, Shadow AI egress gateway, MCP guardrails, and custom pipelines in 2 to 4 weeks.",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 7500,
+                "priceCurrency": "EUR"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #111214;
+      --surface: #16181c;
+      --surface-hi: #1b1e24;
+      --border: #26292f;
+      --border-strong: #383d47;
+      --text: #e2e5ea;
+      --muted: #9aa2b1;
+      --dim: #737b8a;
+      --ok: #6da37b;
+      --block: #c76b63;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: #ffffff;
+      text-decoration-color: var(--text);
+    }
+
+    /* Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 60px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .wordmark {
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 14px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 15px;
+      border-radius: 2px;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      background: transparent;
+      line-height: 1.2;
+    }
+
+    .btn:hover {
+      border-color: var(--text);
+      background: var(--surface-hi);
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: var(--bg);
+    }
+
+    .nav-cta {
+      padding: 7px 12px;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 64px;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.18;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      max-width: 24ch;
+    }
+
+    h2 {
+      font-size: clamp(21px, 2.6vw, 26px);
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 12px;
+    }
+
+    h3 {
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .lead {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 66ch;
+      margin: 0 0 32px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 64px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+
+    .fact-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .fact-item {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border);
+    }
+
+    .fact-item:last-child {
+      border-right: 0;
+    }
+
+    .fact-value {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .fact-label {
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.4;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .card-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .note-link {
+      display: inline-block;
+      margin-top: auto;
+      padding-top: 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    /* Service cards */
+    .service-meta {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .service-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-meta-row span:first-child {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--dim);
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .service-meta-row span:last-child {
+      color: var(--text);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .outcome-text {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .outcome-text strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* SVG Diagram */
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin-bottom: 28px;
+      overflow-x: auto;
+    }
+
+    .diagram-box svg {
+      display: block;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 13px 14px 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      font-weight: 600;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    tbody th {
+      width: 28%;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    /* Pricing */
+    .price-card {
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border-color: var(--border-strong);
+      background: var(--surface-hi);
+    }
+
+    .price-amount {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      margin: 6px 0 4px;
+    }
+
+    .price-term {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+      margin-bottom: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clean-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .clean-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .clean-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--dim);
+    }
+
+    .sla-bar {
+      margin-top: 16px;
+      padding: 18px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .sla-bar strong {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .sla-bar span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .sla-price {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .note-line {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+      margin-top: 14px;
+    }
+
+    /* Partner Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px;
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .subblock-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      margin: 36px 0 14px;
+    }
+
+    /* Contact & Footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--dim);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .fact-bar { grid-template-columns: repeat(2, 1fr); }
+      .fact-item:nth-child(2) { border-right: 0; }
+      .fact-item:nth-child(1),
+      .fact-item:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 52px 0; }
+      .hero { padding: 52px 0 48px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .fact-bar { grid-template-columns: 1fr; }
+      .fact-item { border-right: 0; border-bottom: 1px solid var(--border); }
+      .fact-item:last-child { border-bottom: 0; }
+      .nav-links { gap: 14px; }
+      tbody th, tbody td { display: block; width: 100%; padding: 6px 0; border-bottom: 0; }
+      tbody th { padding-top: 14px; }
+      tbody td:last-child { padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+      thead { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="wordmark">Sifkor</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#partners">Partners</a>
+        <a href="#notes">Notes</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary nav-cta" href="mailto:partners@sifkor.eu?subject=Sifkor%20Partner%20Inquiry">Request Partner Brief</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker">European B2B On-Premise AI Engineering</p>
+        <h1>Turnkey isolated local AI and data controls for European networks.</h1>
+        <p class="lead">
+          We build and deploy on-premise LLM/VLM document pipelines, local PII sanitization, and egress controls strictly inside the client perimeter. No external AI APIs, zero telemetry, engineered for GDPR, NIS2, and EU AI Act compliance. Delivered white-label with IT integrators, MSPs, and compliance consultancies.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">View Pricing &amp; Packages</a>
+          <a class="btn" href="#partners">Partner With Us</a>
+        </div>
+        <div class="fact-bar">
+          <div class="fact-item">
+            <div class="fact-value">3–10 Days</div>
+            <div class="fact-label">Typical pilot or production rollout</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-value">100% On-Premise</div>
+            <div class="fact-label">Client server, EU dedicated, or air-gapped</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-value">Zero Telemetry</div>
+            <div class="fact-label">No phone-home, no cloud proxies</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-value">White-Label &amp; NDA</div>
+            <div class="fact-label">Back-office delivery for EU partners</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section id="use-cases">
+      <div class="wrap">
+        <p class="kicker">01 / Client Use Cases</p>
+        <h2>Built for regulated and traditional EU businesses.</h2>
+        <p class="section-intro">
+          End clients ask their IT provider for a private internal ChatGPT and document processor where sensitive files physically never leave to OpenAI or Google. These are the four environments we deploy into most often.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-tag">Legal &amp; Accounting (Gestorías)</div>
+            <h3>Contracts, invoices, and tax filings</h3>
+            <p>Automated extraction, clause comparison, and Q&amp;A across client PDFs, bank statements, and tax declarations inside the firm's own server without external cloud exposure.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">Healthcare &amp; Private Clinics</div>
+            <h3>Medical records under GDPR Art. 9</h3>
+            <p>Internal search and summarization of clinical notes, lab PDFs, and treatment protocols inside a closed local network with strict role-based access and immutable audit logs.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">Real Estate &amp; Construction</div>
+            <h3>Document packages, estimates, and bids</h3>
+            <p>Fast review of land registry files, tenant dossiers, contractor quotes, and technical specifications without uploading proprietary pricing or client IDs to third-party SaaS.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">Logistics &amp; Wholesale</div>
+            <h3>Bills of lading, price lists, and suppliers</h3>
+            <p>Processing scanned customs forms, multi-format supplier price sheets, and warehouse SOPs locally while keeping commercial margins and partner databases strictly in-house.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="wrap">
+        <p class="kicker">02 / Services &amp; Turnkey Modules</p>
+        <h2>Four defined deliverables, fixed scope.</h2>
+        <p class="section-intro">
+          Every module ships as hardened Docker containers or standalone Linux binaries. Reference architectures and technical specifications are provided on request under NDA.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-tag">Service 01</div>
+            <h3>Private Document AI (On-Premise LLM/VLM + RAG)</h3>
+            <p>Complete internal web interface for staff to query PDFs, scanned documents, and internal knowledge bases on client hardware or a dedicated EU server.</p>
+            <p class="outcome-text"><strong>Client outcome:</strong> Staff get private document search and drafting with zero data leaving the network.</p>
+            <div class="service-meta">
+              <div class="service-meta-row">
+                <span>Includes</span>
+                <span>Web UI, local LLM/VLM, OCR/RAG, RBAC</span>
+              </div>
+              <div class="service-meta-row">
+                <span>Deployment</span>
+                <span>5–10 days</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Service 02</div>
+            <h3>PII &amp; File Sanitization Gateway</h3>
+            <p>Local preprocessing layer that strips personal identifiers, IBANs, tax IDs, and hidden file metadata from prompts and documents before model inference.</p>
+            <p class="outcome-text"><strong>Client outcome:</strong> Enforced GDPR data minimization across every file entering an AI workflow.</p>
+            <div class="service-meta">
+              <div class="service-meta-row">
+                <span>Includes</span>
+                <span>NER redaction, metadata scrubber, local rules</span>
+              </div>
+              <div class="service-meta-row">
+                <span>Deployment</span>
+                <span>3–5 days</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Service 03</div>
+            <h3>Shadow AI &amp; Egress Controls</h3>
+            <p>Network-level inspection and policy enforcement blocking unauthorized uploads of corporate data to public AI tools, paired with append-only audit logs.</p>
+            <p class="outcome-text"><strong>Client outcome:</strong> Verifiable technical control over staff AI usage for NIS2 and EU AI Act audits.</p>
+            <div class="service-meta">
+              <div class="service-meta-row">
+                <span>Includes</span>
+                <span>Egress policy, domain/payload rules, audit log</span>
+              </div>
+              <div class="service-meta-row">
+                <span>Deployment</span>
+                <span>3–7 days</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Service 04</div>
+            <h3>Agent &amp; MCP Guardrails</h3>
+            <p>Sandboxed execution boundary, explicit tool allowlists, JSON schema validation, and action logging for internal AI agents and Model Context Protocol servers.</p>
+            <p class="outcome-text"><strong>Client outcome:</strong> Safe automation connected to internal ERP/CRM without uncontrolled tool execution.</p>
+            <div class="service-meta">
+              <div class="service-meta-row">
+                <span>Includes</span>
+                <span>Tool allowlists, schema checks, sandbox logs</span>
+              </div>
+              <div class="service-meta-row">
+                <span>Deployment</span>
+                <span>5–10 days</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section id="architecture">
+      <div class="wrap">
+        <p class="kicker">03 / Reference Architecture</p>
+        <h2>Data never crosses the egress boundary.</h2>
+        <p class="section-intro">
+          All ingestion, redaction, model inference, and audit logging run locally inside the client network. Outbound calls to public AI endpoints and telemetry servers are blocked by design.
+        </p>
+
+        <div class="diagram-box" role="img" aria-label="Architecture diagram showing Staff and PDF documents entering the Client Perimeter through PII and Metadata Sanitizer, Local LLM/VLM and Internal RAG, and Local Append-Only Audit Log, with a hard egress barrier blocking OpenAI, Google APIs, cloud proxies, and telemetry.">
+          <svg viewBox="0 0 960 310" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="#737b8a"/>
+              </marker>
+              <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="#6da37b"/>
+              </marker>
+            </defs>
+
+            <!-- Left Column: Inputs -->
+            <text x="16" y="34" fill="#737b8a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8">STAFF &amp; SOURCES</text>
+
+            <rect x="16" y="52" width="182" height="62" rx="2" fill="#1b1e24" stroke="#2f343e"/>
+            <text x="30" y="77" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Staff Workstations</text>
+            <text x="30" y="96" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Internal Web UI</text>
+
+            <rect x="16" y="130" width="182" height="62" rx="2" fill="#1b1e24" stroke="#2f343e"/>
+            <text x="30" y="155" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">PDFs &amp; Scans</text>
+            <text x="30" y="174" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Contracts, Invoices</text>
+
+            <rect x="16" y="208" width="182" height="62" rx="2" fill="#1b1e24" stroke="#2f343e"/>
+            <text x="30" y="233" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">ERP / CRM Files</text>
+            <text x="30" y="252" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Odoo, Zoho, Local DB</text>
+
+            <!-- Connectors Left to Perimeter -->
+            <path d="M 198 83 L 222 83 L 222 239 L 198 239" fill="none" stroke="#383d47" stroke-width="1.25"/>
+            <line x1="198" y1="161" x2="222" y2="161" stroke="#383d47" stroke-width="1.25"/>
+            <line x1="222" y1="161" x2="250" y2="161" stroke="#737b8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <!-- Center Container: Client Perimeter -->
+            <rect x="256" y="16" width="444" height="278" rx="2" fill="#131715" stroke="#6da37b" stroke-width="1.25" stroke-dasharray="5 3"/>
+            <text x="276" y="40" fill="#6da37b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8">CLIENT PERIMETER — ON-PREMISE / EU DEDICATED</text>
+
+            <!-- Step 1 -->
+            <rect x="276" y="56" width="404" height="58" rx="2" fill="#16181c" stroke="#2f343e"/>
+            <text x="292" y="80" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">1. PII &amp; Metadata Sanitizer</text>
+            <text x="292" y="99" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Strips names, IBANs, IDs, EXIF &amp; hidden fields locally</text>
+
+            <line x1="478" y1="114" x2="478" y2="132" stroke="#6da37b" stroke-width="1.5" marker-end="url(#arrow-ok)"/>
+
+            <!-- Step 2 -->
+            <rect x="276" y="136" width="404" height="58" rx="2" fill="#16181c" stroke="#2f343e"/>
+            <text x="292" y="160" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">2. Local LLM / VLM &amp; Internal RAG</text>
+            <text x="292" y="179" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Isolated inference &amp; vector index on local hardware</text>
+
+            <line x1="478" y1="194" x2="478" y2="212" stroke="#6da37b" stroke-width="1.5" marker-end="url(#arrow-ok)"/>
+
+            <!-- Step 3 -->
+            <rect x="276" y="216" width="404" height="58" rx="2" fill="#16181c" stroke="#2f343e"/>
+            <text x="292" y="240" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">3. Local Append-Only Audit Log</text>
+            <text x="292" y="259" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Tamper-evident records for GDPR, NIS2 &amp; EU AI Act</text>
+
+            <!-- Egress Barrier -->
+            <line x1="728" y1="20" x2="728" y2="290" stroke="#c76b63" stroke-width="2" stroke-dasharray="6 4"/>
+            <line x1="700" y1="161" x2="722" y2="161" stroke="#c76b63" stroke-width="1.5"/>
+            <line x1="721" y1="154" x2="735" y2="168" stroke="#c76b63" stroke-width="2.2"/>
+            <line x1="735" y1="154" x2="721" y2="168" stroke="#c76b63" stroke-width="2.2"/>
+
+            <!-- Right Column: Blocked -->
+            <text x="752" y="34" fill="#c76b63" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8">BLOCKED EGRESS</text>
+
+            <rect x="752" y="52" width="192" height="62" rx="2" fill="#191415" stroke="#452b2b"/>
+            <text x="766" y="77" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">No Public AI APIs</text>
+            <text x="766" y="96" fill="#c76b63" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">OpenAI / Google blocked</text>
+
+            <rect x="752" y="130" width="192" height="62" rx="2" fill="#191415" stroke="#452b2b"/>
+            <text x="766" y="155" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">No Cloud Proxies</text>
+            <text x="766" y="174" fill="#c76b63" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Payloads stay on LAN</text>
+
+            <rect x="752" y="208" width="192" height="62" rx="2" fill="#191415" stroke="#452b2b"/>
+            <text x="766" y="233" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Zero Telemetry</text>
+            <text x="766" y="252" fill="#c76b63" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">No license phone-home</text>
+          </svg>
+        </div>
+
+        <table>
+          <tbody>
+            <tr>
+              <th>Runtime &amp; Packaging</th>
+              <td>Hardened Docker containers or standalone Linux binaries. Reproducible builds with pinned dependencies.</td>
+            </tr>
+            <tr>
+              <th>Deployment Modes</th>
+              <td>Client on-premise server, dedicated EU host, or fully air-gapped VLAN with offline model bundles.</td>
+            </tr>
+            <tr>
+              <th>Telemetry &amp; Licensing</th>
+              <td>Zero telemetry. No phone-home endpoints, analytics, or external license servers.</td>
+            </tr>
+            <tr>
+              <th>Compliance Alignment</th>
+              <td>Supports GDPR data minimization (incl. Art. 9), NIS2 technical controls, and EU AI Act audit logging.</td>
+            </tr>
+            <tr>
+              <th>Specifications</th>
+              <td>Reference architectures, hardware sizing matrices, and threat models provided on request under NDA.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="wrap">
+        <p class="kicker">04 / Transparent B2B Pricing</p>
+        <h2>Clear engineering packages. No hidden seats or token fees.</h2>
+        <p class="section-intro">
+          Fixed engineering rates designed so integrators can scope and quote clients quickly. Once deployed, the client owns the runtime without per-token cloud bills.
+        </p>
+
+        <div class="grid-3">
+          <article class="card price-card">
+            <div>
+              <div class="card-tag">Tier 01</div>
+              <h3>Pilot &amp; Architecture PoC</h3>
+              <div class="price-amount">from €1,500</div>
+              <div class="price-term">Timeline: 3–5 days</div>
+              <ul class="clean-list">
+                <li>Infrastructure &amp; data-flow audit</li>
+                <li>Local GPU / CPU hardware sizing</li>
+                <li>Working isolated prototype on 1 workflow (e.g., PDF document Q&amp;A)</li>
+                <li>Security &amp; rollout brief for client sign-off</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card price-card featured">
+            <div>
+              <div class="card-tag">Tier 02 · Most Common</div>
+              <h3>Turnkey Production Deployment</h3>
+              <div class="price-amount">from €3,900</div>
+              <div class="price-term">Timeline: 1–2 weeks</div>
+              <ul class="clean-list">
+                <li>Hardened Docker / Linux production stack</li>
+                <li>Internal staff web UI + local RAG / VLM</li>
+                <li>PII &amp; file metadata sanitization layer</li>
+                <li>Role-based access &amp; local audit logs</li>
+                <li>Operator handover documentation</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card price-card">
+            <div>
+              <div class="card-tag">Tier 03</div>
+              <h3>Custom Perimeter &amp; Enterprise</h3>
+              <div class="price-amount">from €7,500</div>
+              <div class="price-term">Timeline: 2–4 weeks</div>
+              <ul class="clean-list">
+                <li>Strict air-gapped network deployment</li>
+                <li>Active Directory / SSO integration</li>
+                <li>Shadow AI egress gateway &amp; policies</li>
+                <li>MCP &amp; internal agent guardrails</li>
+                <li>Custom ERP/CRM document pipelines</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="sla-bar">
+          <div>
+            <strong>Optional Maintenance &amp; Offline Updates SLA</strong>
+            <span> — Model updates, security patches, configuration drift checks, and L2/L3 engineering support.</span>
+          </div>
+          <div class="sla-price">from €450 / month</div>
+        </div>
+
+        <p class="note-line">Indicative B2B pricing (ex. VAT). Fixed written quote delivered within 48 hours after technical scoping.</p>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section id="partners">
+      <div class="wrap">
+        <p class="kicker">05 / Partner Program</p>
+        <h2>Built for EU integrators, MSPs, and compliance advisors.</h2>
+        <p class="section-intro">
+          We partner with system integrators, MSPs, ERP/CRM integrators (Odoo, Zoho, Bitrix24), and GDPR/NIS2 consultancies whose clients request private AI but who do not maintain an in-house AI security engineering team.
+        </p>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-tag">Model A</div>
+            <h3>White-Label Engineering</h3>
+            <p>You sell the solution under your own brand and set client pricing directly. Recommended partner margin is <strong>25–40%</strong> on top of our fixed engineering rate. Sifkor operates strictly in the back office under bilateral NDA and Non-Circumvention terms.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Model B</div>
+            <h3>Referral &amp; Co-Delivery</h3>
+            <p>You introduce the client and manage local server provisioning or network setup. You earn <strong>15–20% commission</strong> on the initial deployment plus <strong>10% recurring</strong> on any monthly maintenance SLA contract.</p>
+          </article>
+        </div>
+
+        <p class="subblock-title">Responsibility Split</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>Partner (Integrator / MSP)</th>
+              <th>Sifkor (Engineering)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Client &amp; Commercials</th>
+              <td>Client relationship, contracting, and invoicing (in Model A)</td>
+              <td>Strict NDA &amp; non-circumvention; fixed engineering quote</td>
+            </tr>
+            <tr>
+              <th>Infrastructure</th>
+              <td>Client server, VM, GPU provisioning, and local VLAN access</td>
+              <td>Hardware sizing, Docker/Linux hardening, and full deployment</td>
+            </tr>
+            <tr>
+              <th>Operations &amp; Support</th>
+              <td>L1 user support and local network maintenance</td>
+              <td>L2/L3 engineering support, security patches, and model updates</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="subblock-title">How We Start (4 Steps)</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">STEP 01</div>
+            <div class="step-title">15-Min Scoping Call</div>
+            <p>Review the client's document workflow, hardware, and compliance constraints.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 02</div>
+            <div class="step-title">Fixed Quote in 48h</div>
+            <p>Receive a written technical scope, hardware spec, and fixed partner price.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 03</div>
+            <div class="step-title">3–10 Day Rollout</div>
+            <p>Isolated deployment inside the client perimeter with full verification tests.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 04</div>
+            <div class="step-title">Handover &amp; Optional SLA</div>
+            <p>Clean transfer of docs and runbooks to your team, plus optional L2/L3 SLA.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL NOTES -->
+    <section id="notes">
+      <div class="wrap">
+        <p class="kicker">06 / Technical Notes</p>
+        <h2>Architecture briefs and deployment references.</h2>
+        <p class="section-intro">
+          Practical engineering notes covering local hardware sizing, document ingestion, PII sanitization, Shadow AI egress controls, and MCP guardrails inside European networks.
+        </p>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-tag">Note 01 · MCP Security</div>
+            <h3>Securing MCP Servers &amp; Internal Agents</h3>
+            <p>Tool allowlists, strict JSON Schema bounds, container isolation, and append-only audit logs for internal ERP/CRM agents.</p>
+            <a class="note-link" href="/notes/mcp-server-guardrails.html">Read note &rarr;</a>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Note 02 · Document AI</div>
+            <h3>On-Premise Document AI &amp; GDPR Art. 9</h3>
+            <p>Realistic GPU/RAM sizing, layout-aware OCR/VLM pipelines, hybrid search, and department-level ACLs for regulated EU offices.</p>
+            <a class="note-link" href="/notes/on-premise-document-ai-gdpr.html">Read note &rarr;</a>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Note 03 · Data Minimization</div>
+            <h3>Local PII &amp; File Metadata Sanitization</h3>
+            <p>Stripping IBANs, EU tax IDs, unstructured PII, and hidden PDF/DOCX artifacts locally before prompts hit a model or RAG index.</p>
+            <a class="note-link" href="/notes/local-pii-sanitization-before-llm.html">Read note &rarr;</a>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Note 04 · Shadow AI &amp; NIS2</div>
+            <h3>Shadow AI &amp; Egress Controls for NIS2</h3>
+            <p>Local DNS RPZ filtering, explicit forward-proxy SNI rules, DoH blocking, and tamper-evident egress logs without cloud DLP proxies.</p>
+            <a class="note-link" href="/notes/shadow-ai-egress-controls-nis2.html">Read note &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <p class="kicker">07 / Contact</p>
+        <div class="contact-grid">
+          <div>
+            <h2>Have a client asking for secure local AI?</h2>
+            <p class="section-intro" style="margin-bottom: 24px;">
+              Send a brief description of their setup, document volume, and compliance requirements. We respond within 24 hours with a technical plan and partner quote.
+            </p>
+            <a class="btn btn-primary" href="mailto:partners@sifkor.eu?subject=Sifkor%20Partner%20Inquiry">Email partners@sifkor.eu</a>
+          </div>
+          <div>
+            <table>
+              <tbody>
+                <tr>
+                  <th>Partners (Primary)</th>
+                  <td><a href="mailto:partners@sifkor.eu">partners@sifkor.eu</a></td>
+                </tr>
+                <tr>
+                  <th>Security</th>
+                  <td><a href="mailto:security@sifkor.eu">security@sifkor.eu</a></td>
+                </tr>
+                <tr>
+                  <th>General</th>
+                  <td><a href="mailto:info@sifkor.eu">info@sifkor.eu</a></td>
+                </tr>
+                <tr>
+                  <th>Response SLA</th>
+                  <td>Within 24 business hours (EU)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Sifkor &middot; 2026 &middot; Static HTML, Zero JS, Zero Cookies, Zero Telemetry</span>
+      <div class="footer-links">
+        <a href="https://github.com/Sifkor" rel="noopener noreferrer">github.com/Sifkor</a>
+        <a href="/.well-known/security.txt">security.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
