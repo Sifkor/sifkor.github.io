@@ -6,6 +6,7 @@
   <title>Sifkor | On-Premise AI &amp; Data Controls for EU Networks</title>
   <meta name="description" content="On-premise LLM/VLM document pipelines, local PII sanitization, Shadow AI egress controls, and MCP guardrails for European networks. White-label engineering for EU IT integrators, MSPs, and GDPR/NIS2 consultancies.">
   <link rel="canonical" href="https://sifkor.eu/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/logo.png">
@@ -93,17 +94,18 @@
   </script>
   <style>
     :root {
-      --bg: #111214;
-      --surface: #16181c;
-      --surface-hi: #1b1e24;
-      --border: #26292f;
-      --border-strong: #383d47;
-      --text: #e2e5ea;
-      --muted: #9aa2b1;
-      --dim: #737b8a;
-      --ok: #6da37b;
-      --block: #c76b63;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --bg: #0f1115;
+      --surface: #15181e;
+      --surface-hi: #1b2028;
+      --border: #252a34;
+      --border-strong: #373f4e;
+      --text: #eceff4;
+      --muted: #a3acc0;
+      --dim: #737d91;
+      --accent: #68a67d;
+      --accent-soft: rgba(104, 166, 125, 0.12);
+      --block: #cf6e65;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
@@ -120,10 +122,11 @@
     body {
       margin: 0;
       padding: 0;
+      background-image: radial-gradient(ellipse 80% 420px at 50% -60px, rgba(104, 166, 125, 0.08), transparent);
     }
 
     .wrap {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -133,6 +136,7 @@
       text-decoration: underline;
       text-decoration-color: var(--border-strong);
       text-underline-offset: 3px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
     }
 
     a:hover {
@@ -145,7 +149,8 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--bg);
+      background: rgba(15, 17, 21, 0.88);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -154,7 +159,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      min-height: 60px;
+      min-height: 64px;
       padding: 10px 0;
       flex-wrap: wrap;
     }
@@ -162,9 +167,9 @@
     .wordmark {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       font-size: 14px;
       text-decoration: none;
@@ -173,15 +178,16 @@
 
     .wordmark-logo {
       display: block;
-      width: 22px;
-      height: 22px;
-      border-radius: 3px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
@@ -201,17 +207,18 @@
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 500;
-      padding: 9px 15px;
-      border-radius: 2px;
+      padding: 10px 16px;
+      border-radius: 6px;
       text-decoration: none;
       border: 1px solid var(--border-strong);
       color: var(--text);
-      background: transparent;
+      background: var(--surface);
       line-height: 1.2;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .btn:hover {
-      border-color: var(--text);
+      border-color: var(--muted);
       background: var(--surface-hi);
       color: #ffffff;
     }
@@ -230,38 +237,38 @@
     }
 
     .nav-cta {
-      padding: 7px 12px;
+      padding: 8px 14px;
     }
 
     /* Sections */
     section {
-      padding: 72px 0;
+      padding: 76px 0;
       border-bottom: 1px solid var(--border);
-      scroll-margin-top: 64px;
+      scroll-margin-top: 68px;
     }
 
     .kicker {
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--dim);
+      color: var(--accent);
       margin: 0 0 12px;
     }
 
     h1 {
-      font-size: clamp(28px, 4vw, 40px);
-      line-height: 1.18;
+      font-size: clamp(30px, 4.2vw, 44px);
+      line-height: 1.14;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       margin: 0 0 20px;
-      max-width: 24ch;
+      max-width: 23ch;
     }
 
     h2 {
-      font-size: clamp(21px, 2.6vw, 26px);
-      line-height: 1.25;
+      font-size: clamp(22px, 2.7vw, 28px);
+      line-height: 1.22;
       font-weight: 600;
       letter-spacing: -0.015em;
       margin: 0 0 12px;
@@ -279,37 +286,39 @@
       font-size: 16px;
       line-height: 1.65;
       color: var(--muted);
-      max-width: 66ch;
+      max-width: 64ch;
       margin: 0 0 28px;
     }
 
     .section-intro {
       color: var(--muted);
-      max-width: 66ch;
+      max-width: 64ch;
       margin: 0 0 32px;
     }
 
     /* Hero */
     .hero {
-      padding: 80px 0 64px;
+      padding: 84px 0 68px;
     }
 
     .hero-actions {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 44px;
+      margin-bottom: 48px;
     }
 
     .fact-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       border: 1px solid var(--border);
+      border-radius: 8px;
       background: var(--surface);
+      overflow: hidden;
     }
 
     .fact-item {
-      padding: 16px 18px;
+      padding: 18px 20px;
       border-right: 1px solid var(--border);
     }
 
@@ -329,29 +338,35 @@
     .fact-label {
       font-size: 12px;
       color: var(--dim);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     /* Grids & Cards */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 24px;
-      border-radius: 2px;
+      border-radius: 8px;
       display: flex;
       flex-direction: column;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hi);
     }
 
     .card p {
@@ -376,6 +391,13 @@
       padding-top: 16px;
       font-family: var(--mono);
       font-size: 12px;
+      color: var(--accent);
+      text-decoration-color: rgba(104, 166, 125, 0.35);
+    }
+
+    .note-link:hover {
+      color: #8cc59e;
+      text-decoration-color: #8cc59e;
     }
 
     /* Service cards */
@@ -420,12 +442,13 @@
       font-weight: 500;
     }
 
-    /* SVG Diagram */
+    /* SVG Diagram & Sizing Calculator */
     .diagram-box {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 20px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       overflow-x: auto;
     }
 
@@ -434,6 +457,74 @@
       width: 100%;
       min-width: 680px;
       height: auto;
+    }
+
+    .calc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+
+    .calc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .calc-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .calc-field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      margin-bottom: 6px;
+    }
+
+    .calc-field select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 9px 11px;
+      font-family: var(--sans);
+      font-size: 13px;
+    }
+
+    .calc-result {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .calc-metric-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 4px;
+    }
+
+    .calc-metric-value {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
     }
 
     /* Tables */
@@ -478,13 +569,13 @@
     }
 
     .price-card.featured {
-      border-color: var(--border-strong);
-      background: var(--surface-hi);
+      border-color: rgba(104, 166, 125, 0.45);
+      background: linear-gradient(180deg, rgba(104, 166, 125, 0.06) 0%, var(--surface-hi) 100%);
     }
 
     .price-amount {
       font-family: var(--mono);
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 600;
       color: var(--text);
       font-variant-numeric: tabular-nums;
@@ -518,14 +609,15 @@
       content: "-";
       position: absolute;
       left: 0;
-      color: var(--dim);
+      color: var(--accent);
     }
 
     .sla-bar {
-      margin-top: 16px;
+      margin-top: 18px;
       padding: 18px 24px;
       background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 8px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -565,19 +657,20 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
-      margin-top: 28px;
+      margin-top: 24px;
     }
 
     .step {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 18px;
     }
 
     .step-num {
       font-family: var(--mono);
       font-size: 11px;
-      color: var(--dim);
+      color: var(--accent);
       margin-bottom: 8px;
     }
 
@@ -647,7 +740,7 @@
       .fact-item:nth-child(2) { border-right: 0; }
       .fact-item:nth-child(1),
       .fact-item:nth-child(2) { border-bottom: 1px solid var(--border); }
-      .grid-3 { grid-template-columns: 1fr; }
+      .grid-3, .calc-controls, .calc-result { grid-template-columns: 1fr; }
       .steps { grid-template-columns: repeat(2, 1fr); }
       .contact-grid { grid-template-columns: 1fr; }
     }
@@ -671,7 +764,7 @@
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a href="#top" class="wordmark"><img src="/favicon.png" alt="Sifkor" width="22" height="22" class="wordmark-logo">Sifkor</a>
+      <a href="#top" class="wordmark"><img src="/favicon.png" alt="Sifkor" width="28" height="28" class="wordmark-logo">Sifkor</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#services">Services</a>
         <a href="#architecture">Architecture</a>
@@ -844,77 +937,116 @@
           <svg viewBox="0 0 960 310" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 8 5 L 0 9 z" fill="#737b8a"/>
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="#737d91"/>
               </marker>
               <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 8 5 L 0 9 z" fill="#6da37b"/>
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="#68a67d"/>
               </marker>
             </defs>
 
-            <!-- Left Column: Inputs -->
-            <text x="16" y="34" fill="#737b8a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8">STAFF &amp; SOURCES</text>
+            <text x="16" y="34" fill="#737d91" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8">STAFF &amp; SOURCES</text>
 
-            <rect x="16" y="52" width="182" height="62" rx="2" fill="#1b1e24" stroke="#2f343e"/>
-            <text x="30" y="77" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Staff Workstations</text>
-            <text x="30" y="96" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Internal Web UI</text>
+            <rect x="16" y="52" width="182" height="62" rx="6" fill="#1b2028" stroke="#2e3542"/>
+            <text x="30" y="77" fill="#eceff4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Staff Workstations</text>
+            <text x="30" y="96" fill="#a3acc0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Internal Web UI</text>
 
-            <rect x="16" y="130" width="182" height="62" rx="2" fill="#1b1e24" stroke="#2f343e"/>
-            <text x="30" y="155" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">PDFs &amp; Scans</text>
-            <text x="30" y="174" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Contracts, Invoices</text>
+            <rect x="16" y="130" width="182" height="62" rx="6" fill="#1b2028" stroke="#2e3542"/>
+            <text x="30" y="155" fill="#eceff4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">PDFs &amp; Scans</text>
+            <text x="30" y="174" fill="#a3acc0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Contracts, Invoices</text>
 
-            <rect x="16" y="208" width="182" height="62" rx="2" fill="#1b1e24" stroke="#2f343e"/>
-            <text x="30" y="233" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">ERP / CRM Files</text>
-            <text x="30" y="252" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Odoo, Zoho, Local DB</text>
+            <rect x="16" y="208" width="182" height="62" rx="6" fill="#1b2028" stroke="#2e3542"/>
+            <text x="30" y="233" fill="#eceff4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">ERP / CRM Files</text>
+            <text x="30" y="252" fill="#a3acc0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Odoo, Zoho, Local DB</text>
 
-            <!-- Connectors Left to Perimeter -->
-            <path d="M 198 83 L 222 83 L 222 239 L 198 239" fill="none" stroke="#383d47" stroke-width="1.25"/>
-            <line x1="198" y1="161" x2="222" y2="161" stroke="#383d47" stroke-width="1.25"/>
-            <line x1="222" y1="161" x2="250" y2="161" stroke="#737b8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <path d="M 198 83 L 222 83 L 222 239 L 198 239" fill="none" stroke="#373f4e" stroke-width="1.25"/>
+            <line x1="198" y1="161" x2="222" y2="161" stroke="#373f4e" stroke-width="1.25"/>
+            <line x1="222" y1="161" x2="250" y2="161" stroke="#737d91" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-            <!-- Center Container: Client Perimeter -->
-            <rect x="256" y="16" width="444" height="278" rx="2" fill="#131715" stroke="#6da37b" stroke-width="1.25" stroke-dasharray="5 3"/>
-            <text x="276" y="40" fill="#6da37b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8">CLIENT PERIMETER / ON-PREMISE OR EU DEDICATED</text>
+            <rect x="256" y="16" width="444" height="278" rx="8" fill="#121815" stroke="#68a67d" stroke-width="1.25" stroke-dasharray="5 3"/>
+            <text x="276" y="40" fill="#68a67d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8">CLIENT PERIMETER / ON-PREMISE OR EU DEDICATED</text>
 
-            <!-- Step 1 -->
-            <rect x="276" y="56" width="404" height="58" rx="2" fill="#16181c" stroke="#2f343e"/>
-            <text x="292" y="80" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">1. PII &amp; Metadata Sanitizer</text>
-            <text x="292" y="99" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Strips names, IBANs, IDs, EXIF &amp; hidden fields locally</text>
+            <rect x="276" y="56" width="404" height="58" rx="6" fill="#15181e" stroke="#2e3542"/>
+            <text x="292" y="80" fill="#eceff4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">1. PII &amp; Metadata Sanitizer</text>
+            <text x="292" y="99" fill="#a3acc0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Strips names, IBANs, IDs, EXIF &amp; hidden fields locally</text>
 
-            <line x1="478" y1="114" x2="478" y2="132" stroke="#6da37b" stroke-width="1.5" marker-end="url(#arrow-ok)"/>
+            <line x1="478" y1="114" x2="478" y2="132" stroke="#68a67d" stroke-width="1.5" marker-end="url(#arrow-ok)"/>
 
-            <!-- Step 2 -->
-            <rect x="276" y="136" width="404" height="58" rx="2" fill="#16181c" stroke="#2f343e"/>
-            <text x="292" y="160" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">2. Local LLM / VLM &amp; Internal RAG</text>
-            <text x="292" y="179" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Isolated inference &amp; vector index on local hardware</text>
+            <rect x="276" y="136" width="404" height="58" rx="6" fill="#15181e" stroke="#2e3542"/>
+            <text x="292" y="160" fill="#eceff4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">2. Local LLM / VLM &amp; Internal RAG</text>
+            <text x="292" y="179" fill="#a3acc0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Isolated inference &amp; vector index on local hardware</text>
 
-            <line x1="478" y1="194" x2="478" y2="212" stroke="#6da37b" stroke-width="1.5" marker-end="url(#arrow-ok)"/>
+            <line x1="478" y1="194" x2="478" y2="212" stroke="#68a67d" stroke-width="1.5" marker-end="url(#arrow-ok)"/>
 
-            <!-- Step 3 -->
-            <rect x="276" y="216" width="404" height="58" rx="2" fill="#16181c" stroke="#2f343e"/>
-            <text x="292" y="240" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">3. Local Append-Only Audit Log</text>
-            <text x="292" y="259" fill="#9aa2b1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Hash-chained JSONL logs for GDPR, NIS2 &amp; EU AI Act</text>
+            <rect x="276" y="216" width="404" height="58" rx="6" fill="#15181e" stroke="#2e3542"/>
+            <text x="292" y="240" fill="#eceff4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">3. Local Append-Only Audit Log</text>
+            <text x="292" y="259" fill="#a3acc0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Hash-chained JSONL logs for GDPR, NIS2 &amp; EU AI Act</text>
 
-            <!-- Egress Barrier -->
-            <line x1="728" y1="20" x2="728" y2="290" stroke="#c76b63" stroke-width="2" stroke-dasharray="6 4"/>
-            <line x1="700" y1="161" x2="722" y2="161" stroke="#c76b63" stroke-width="1.5"/>
-            <line x1="721" y1="154" x2="735" y2="168" stroke="#c76b63" stroke-width="2.2"/>
-            <line x1="735" y1="154" x2="721" y2="168" stroke="#c76b63" stroke-width="2.2"/>
+            <line x1="728" y1="20" x2="728" y2="290" stroke="#cf6e65" stroke-width="2" stroke-dasharray="6 4"/>
+            <line x1="700" y1="161" x2="722" y2="161" stroke="#cf6e65" stroke-width="1.5"/>
+            <line x1="721" y1="154" x2="735" y2="168" stroke="#cf6e65" stroke-width="2.2"/>
+            <line x1="735" y1="154" x2="721" y2="168" stroke="#cf6e65" stroke-width="2.2"/>
 
-            <!-- Right Column: Blocked -->
-            <text x="752" y="34" fill="#c76b63" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8">BLOCKED EGRESS</text>
+            <text x="752" y="34" fill="#cf6e65" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8">BLOCKED EGRESS</text>
 
-            <rect x="752" y="52" width="192" height="62" rx="2" fill="#191415" stroke="#452b2b"/>
-            <text x="766" y="77" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">No Public AI APIs</text>
-            <text x="766" y="96" fill="#c76b63" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">OpenAI / Google blocked</text>
+            <rect x="752" y="52" width="192" height="62" rx="6" fill="#191416" stroke="#472c2e"/>
+            <text x="766" y="77" fill="#eceff4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">No Public AI APIs</text>
+            <text x="766" y="96" fill="#cf6e65" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">OpenAI / Google blocked</text>
 
-            <rect x="752" y="130" width="192" height="62" rx="2" fill="#191415" stroke="#452b2b"/>
-            <text x="766" y="155" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">No Cloud Proxies</text>
-            <text x="766" y="174" fill="#c76b63" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Payloads stay on LAN</text>
+            <rect x="752" y="130" width="192" height="62" rx="6" fill="#191416" stroke="#472c2e"/>
+            <text x="766" y="155" fill="#eceff4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">No Cloud Proxies</text>
+            <text x="766" y="174" fill="#cf6e65" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Payloads stay on LAN</text>
 
-            <rect x="752" y="208" width="192" height="62" rx="2" fill="#191415" stroke="#452b2b"/>
-            <text x="766" y="233" fill="#e2e5ea" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">No Telemetry</text>
-            <text x="766" y="252" fill="#c76b63" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">No license phone-home</text>
+            <rect x="752" y="208" width="192" height="62" rx="6" fill="#191416" stroke="#472c2e"/>
+            <text x="766" y="233" fill="#eceff4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">No Telemetry</text>
+            <text x="766" y="252" fill="#cf6e65" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">No license phone-home</text>
           </svg>
+        </div>
+
+        <div class="calc-box">
+          <div class="calc-head">
+            <h3>Rough Hardware &amp; Scope Estimator</h3>
+            <span class="card-tag" style="margin:0">Indicative Sizing</span>
+          </div>
+          <div class="calc-controls">
+            <div class="calc-field">
+              <label for="calc-workload">Primary Workload</label>
+              <select id="calc-workload">
+                <option value="doc">Private Document AI (PDF / Scan + RAG)</option>
+                <option value="pii">PII Sanitization + Egress / NIS2 Controls</option>
+                <option value="mcp">Internal Agents + MCP Guardrails</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calc-users">Active Users</label>
+              <select id="calc-users">
+                <option value="small">Up to 15 users</option>
+                <option value="mid" selected>15-60 users</option>
+                <option value="large">60+ users / air-gapped</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calc-volume">Document Volume</label>
+              <select id="calc-volume">
+                <option value="light">Under 10k pages / low scan load</option>
+                <option value="med" selected>10k-100k pages + mixed scans</option>
+                <option value="heavy">100k+ pages + heavy OCR/VLM</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-result">
+            <div>
+              <div class="calc-metric-label">Target Hardware</div>
+              <div class="calc-metric-value" id="res-hw">1x 24GB GPU or 64GB unified RAM, 64GB system RAM</div>
+            </div>
+            <div>
+              <div class="calc-metric-label">Suggested Tier</div>
+              <div class="calc-metric-value" id="res-tier">Production Deployment (from €3,900)</div>
+            </div>
+            <div>
+              <div class="calc-metric-label">Typical Rollout</div>
+              <div class="calc-metric-value" id="res-time">1-2 weeks</div>
+            </div>
+          </div>
         </div>
 
         <table>
@@ -1173,12 +1305,71 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span>Sifkor &middot; 2026 &middot; Static HTML, no JS, no cookies</span>
+      <span>Sifkor &middot; 2026 &middot; Static HTML, minimal JS for estimator, no cookies</span>
       <div class="footer-links">
         <a href="https://github.com/Sifkor" rel="noopener noreferrer">github.com/Sifkor</a>
         <a href="/.well-known/security.txt">security.txt</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var wEl = document.getElementById("calc-workload");
+      var uEl = document.getElementById("calc-users");
+      var vEl = document.getElementById("calc-volume");
+      var hwEl = document.getElementById("res-hw");
+      var tierEl = document.getElementById("res-tier");
+      var timeEl = document.getElementById("res-time");
+      if (!wEl || !uEl || !vEl || !hwEl || !tierEl || !timeEl) return;
+
+      function updateCalc() {
+        var w = wEl.value;
+        var u = uEl.value;
+        var v = vEl.value;
+
+        if (w === "pii") {
+          hwEl.textContent = u === "large"
+            ? "8-16 vCPU, 32GB RAM, local gateway + DNS/proxy host"
+            : "4-8 vCPU, 16-32GB RAM, local sanitization + egress rules";
+          tierEl.textContent = u === "large"
+            ? "Custom Perimeter (from €7,500)"
+            : "Production Deployment (from €3,900)";
+          timeEl.textContent = u === "large" ? "2-3 weeks" : "3-7 days";
+          return;
+        }
+
+        if (w === "mcp") {
+          hwEl.textContent = u === "small"
+            ? "1x 16-24GB GPU, 32GB RAM, isolated sandbox containers"
+            : "1-2x 24GB GPU or 96GB+ RAM, hardened proxy + audit log";
+          tierEl.textContent = (u === "large" || v === "heavy")
+            ? "Custom Perimeter (from €7,500)"
+            : "Production Deployment (from €3,900)";
+          timeEl.textContent = (u === "large" || v === "heavy") ? "2-4 weeks" : "1-2 weeks";
+          return;
+        }
+
+        if (u === "small" && v === "light") {
+          hwEl.textContent = "1x 16-24GB GPU or 64GB unified RAM, 32-64GB RAM";
+          tierEl.textContent = "Pilot PoC (from €1,500) or Production (from €3,900)";
+          timeEl.textContent = "3-7 days";
+        } else if (u === "large" || v === "heavy") {
+          hwEl.textContent = "2x 24-48GB GPU (or 128GB+ unified RAM), 128GB+ RAM";
+          tierEl.textContent = "Custom Perimeter (from €7,500)";
+          timeEl.textContent = "2-4 weeks";
+        } else {
+          hwEl.textContent = "1x 24GB GPU or 64GB unified RAM, 64GB system RAM";
+          tierEl.textContent = "Production Deployment (from €3,900)";
+          timeEl.textContent = "1-2 weeks";
+        }
+      }
+
+      wEl.addEventListener("change", updateCalc);
+      uEl.addEventListener("change", updateCalc);
+      vEl.addEventListener("change", updateCalc);
+      updateCalc();
+    })();
+  </script>
 </body>
 </html>
